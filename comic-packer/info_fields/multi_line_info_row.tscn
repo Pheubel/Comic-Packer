@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctnf8d2mlexel"]
+
+[ext_resource type="PackedScene" uid="uid://cyxwiolfjiuht" path="res://info_fields/info_row_base.tscn" id="1_xmi10"]
+[ext_resource type="Script" uid="uid://d30nwaks1t2fd" path="res://info_fields/text_info_row.gd" id="2_mhbyn"]
+
+[node name="InfoRow" instance=ExtResource("1_xmi10")]
+script = ExtResource("2_mhbyn")
+
+[node name="InfoTextEdit" type="TextEdit" parent="." index="1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+context_menu_enabled = false
+emoji_menu_enabled = false
+drag_and_drop_selection_enabled = false
+wrap_mode = 1

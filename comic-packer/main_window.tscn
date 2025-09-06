@@ -1,0 +1,460 @@
+[gd_scene load_steps=7 format=3 uid="uid://bsvl7rvgl2dk6"]
+
+[ext_resource type="Script" uid="uid://cwko4wy1cy63n" path="res://comic_packer.gd" id="1_n7l54"]
+[ext_resource type="PackedScene" uid="uid://dok3o0x8ygj6a" path="res://info_fields/spinbox_info_row.tscn" id="2_tyee0"]
+[ext_resource type="PackedScene" uid="uid://ctnf8d2mlexel" path="res://info_fields/multi_line_info_row.tscn" id="3_l06f4"]
+[ext_resource type="PackedScene" uid="uid://xwnmbouvtclo" path="res://info_fields/checkbox_info_row.tscn" id="3_sq7ho"]
+[ext_resource type="PackedScene" uid="uid://cbc6u28dicujm" path="res://info_fields/line_info_row.tscn" id="4_bfu0d"]
+[ext_resource type="PackedScene" uid="uid://cbdvmoarj4i30" path="res://info_fields/menu_info_row.tscn" id="4_iwhwg"]
+
+[node name="MainWindow" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n7l54")
+
+[node name="MainPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel"]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="MainPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="MenuBar" type="MenuBar" parent="MainPanel/VBoxContainer/TopRow"]
+layout_mode = 2
+
+[node name="ProjectPopupMenu" type="PopupMenu" parent="MainPanel/VBoxContainer/TopRow/MenuBar"]
+unique_name_in_owner = true
+title = "Project"
+prefer_native_menu = true
+item_count = 3
+item_0/text = "New"
+item_0/id = 0
+item_0/disabled = true
+item_1/text = "Open CBZ"
+item_1/id = 1
+item_1/disabled = true
+item_2/text = "Save CBZ"
+item_2/id = 2
+
+[node name="ViewModePopupMenu" type="PopupMenu" parent="MainPanel/VBoxContainer/TopRow/MenuBar"]
+unique_name_in_owner = true
+title = "View Mode"
+item_count = 3
+item_0/text = "One-Off"
+item_0/checkable = 2
+item_0/checked = true
+item_0/id = 0
+item_1/text = "Simplified"
+item_1/checkable = 2
+item_1/id = 1
+item_2/text = "Full"
+item_2/checkable = 2
+item_2/id = 2
+
+[node name="SaveProgressPopup" type="PopupPanel" parent="MainPanel/VBoxContainer/TopRow/MenuBar"]
+unique_name_in_owner = true
+
+[node name="ProgressBar" type="ProgressBar" parent="MainPanel/VBoxContainer/TopRow/MenuBar/SaveProgressPopup"]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 96.0
+offset_bottom = 96.0
+
+[node name="TabContainer" type="TabContainer" parent="MainPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="General" type="Control" parent="MainPanel/VBoxContainer/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainPanel/VBoxContainer/TabContainer/General"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GeneralInfo" type="VBoxContainer" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TitleInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "Title"
+flags = 7
+
+[node name="SeriesInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "Series"
+flags = 6
+
+[node name="NumberInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "Number"
+flags = 12
+
+[node name="CountInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("2_tyee0")]
+layout_mode = 2
+is_int = true
+element_name = "Count"
+flags = 12
+
+[node name="VolumeInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("2_tyee0")]
+layout_mode = 2
+is_int = true
+element_name = "Volume"
+flags = 6
+
+[node name="AlternateSeriesInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "AlternateSeries"
+flags = 12
+
+[node name="AlternateNumber" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "AlternateNumber"
+flags = 12
+
+[node name="AlternateCount" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("2_tyee0")]
+layout_mode = 2
+is_int = true
+element_name = "AlternateCount"
+flags = 12
+
+[node name="SummaryInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("3_l06f4")]
+layout_mode = 2
+element_name = "Summary"
+flags = 7
+
+[node name="NotesInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("3_l06f4")]
+layout_mode = 2
+element_name = "Notes"
+flags = 14
+
+[node name="YearInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("2_tyee0")]
+layout_mode = 2
+is_int = true
+element_name = "Year"
+flags = 7
+
+[node name="HBoxContainer" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo/YearInfo" index="0"]
+custom_minimum_size = Vector2(0, 0)
+
+[node name="InfoLabel" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo/YearInfo/HBoxContainer" index="1"]
+text = "Year"
+
+[node name="InfoSpinBox" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo/YearInfo" index="1"]
+value = 2000.0
+
+[node name="MonthInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("2_tyee0")]
+layout_mode = 2
+max_value = 12.0
+is_int = true
+element_name = "Month"
+flags = 7
+
+[node name="DayInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("2_tyee0")]
+layout_mode = 2
+max_value = 31.0
+is_int = true
+element_name = "Day"
+flags = 7
+
+[node name="WriterInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "Writer"
+flags = 7
+
+[node name="PencillerInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "Penciller"
+flags = 7
+
+[node name="ColoristInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "Colorist"
+flags = 12
+
+[node name="LettererInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "Letterer"
+flags = 12
+
+[node name="CoverArtistInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "CoverArtist"
+flags = 15
+
+[node name="EditorInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "Editor"
+flags = 12
+
+[node name="TranslatorInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "Translator"
+flags = 15
+
+[node name="PublisherInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "Publisher"
+flags = 15
+
+[node name="ImprintInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "Imprint"
+flags = 12
+
+[node name="GenreInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "Genre"
+flags = 7
+
+[node name="TagsInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "Tags"
+flags = 15
+
+[node name="WebInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "Web"
+flags = 15
+
+[node name="PageCountInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("2_tyee0")]
+layout_mode = 2
+max_value = 99999.0
+is_int = true
+element_name = "PageCount"
+flags = 15
+
+[node name="LanguageISOInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "LanguageISO"
+flags = 7
+
+[node name="Format" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+tooltip_text = "The original publication's binding format for scanned physical books or presentation format for digital sources.
+
+\"TBP\", \"HC\", \"Web\", \"Digital\" are common designators."
+element_name = "Format"
+flags = 15
+
+[node name="BlackAndWhiteInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_iwhwg")]
+layout_mode = 2
+items = PackedStringArray("Yes", "No", "Unknown")
+element_name = "BlackAndWhite"
+flags = 7
+
+[node name="MangaInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_iwhwg")]
+layout_mode = 2
+items = PackedStringArray("No", "YesAndRightToLeft", "Yes", "Unknown")
+element_name = "Manga"
+flags = 7
+
+[node name="CharactersInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("3_l06f4")]
+layout_mode = 2
+element_name = "Characters"
+flags = 15
+
+[node name="TeamsInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("3_l06f4")]
+layout_mode = 2
+element_name = "Teams"
+flags = 12
+
+[node name="Locations" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("3_l06f4")]
+layout_mode = 2
+element_name = "Locations"
+flags = 12
+
+[node name="ScanInformationInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "ScanInformation"
+flags = 12
+
+[node name="StoryArcInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "StoryArc"
+flags = 12
+
+[node name="StoryArcNumberInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "StoryArcNumber"
+flags = 12
+
+[node name="SeriesGroupInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "SeriesGroup"
+flags = 12
+
+[node name="AgeRatingInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_iwhwg")]
+layout_mode = 2
+items = PackedStringArray("Unknown", "Adults Only 18+", "Early Childhood", "Everyone", "Everyone 10+", "G", "Kids to Adults", "M", "MA15+", "Mature 17+", "PG", "R18+", "Rating Pending", "Teen", "X18+")
+element_name = "AgeRating"
+flags = 7
+
+[node name="CommunityRatingInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("2_tyee0")]
+layout_mode = 2
+min_value = 0.0
+max_value = 5.0
+is_int = null
+element_name = "elemenCommunityRatingt_name"
+flags = 12
+
+[node name="MainCharacterOrTeamInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "MainCharacterOrTeam"
+flags = 15
+
+[node name="ReviewInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("3_l06f4")]
+layout_mode = 2
+element_name = "Review"
+flags = 12
+
+[node name="GTINInfo" parent="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo" instance=ExtResource("4_bfu0d")]
+layout_mode = 2
+element_name = "GTIN"
+flags = 28
+
+[node name="Pages" type="Control" parent="MainPanel/VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="HSplitContainer" type="HSplitContainer" parent="MainPanel/VBoxContainer/TabContainer/Pages"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/VBoxContainer/TabContainer/Pages/HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/VBoxContainer/TabContainer/Pages/HSplitContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="AddPageButton" type="Button" parent="MainPanel/VBoxContainer/TabContainer/Pages/HSplitContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Add page"
+
+[node name="RemovePageButton" type="Button" parent="MainPanel/VBoxContainer/TabContainer/Pages/HSplitContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "Remove page
+"
+
+[node name="MoveUpButton" type="Button" parent="MainPanel/VBoxContainer/TabContainer/Pages/HSplitContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "Move Up"
+
+[node name="MoveDownButton" type="Button" parent="MainPanel/VBoxContainer/TabContainer/Pages/HSplitContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "Move Down"
+
+[node name="GridContainer" type="ScrollContainer" parent="MainPanel/VBoxContainer/TabContainer/Pages/HSplitContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PageList" type="ItemList" parent="MainPanel/VBoxContainer/TabContainer/Pages/HSplitContainer/VBoxContainer/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+fixed_icon_size = Vector2i(150, 150)
+
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel/VBoxContainer/TabContainer/Pages/HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="PageDataSplitContainer" type="VSplitContainer" parent="MainPanel/VBoxContainer/TabContainer/Pages/HSplitContainer/MarginContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+split_offset = 100
+drag_area_margin_end = 100
+
+[node name="PreviewTexture" type="TextureRect" parent="MainPanel/VBoxContainer/TabContainer/Pages/HSplitContainer/MarginContainer/PageDataSplitContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PageInfo" type="VBoxContainer" parent="MainPanel/VBoxContainer/TabContainer/Pages/HSplitContainer/MarginContainer/PageDataSplitContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TypeInfo" parent="MainPanel/VBoxContainer/TabContainer/Pages/HSplitContainer/MarginContainer/PageDataSplitContainer/PageInfo" instance=ExtResource("4_iwhwg")]
+layout_mode = 2
+tooltip_text = "Type of the page:
+
+    FrontCover
+    InnerCover: sometimes found inside the book as a second cover
+    Roundup: summary of previous issues
+    Story
+    Advertisement
+    Editorial
+    Letters: fan letters
+    Preview: sneak preview of the next book, or another comic
+    BackCover
+    Other: for anything not covered above
+    Delete: indicate that the page should not be shown by readers"
+items = PackedStringArray("Story", "FrontCover", "InnerCover", "Roundup", "Advertisement", "Editorial", "Letters", "Preview", "BackCover", "Deleted", "Other")
+element_name = "Type"
+flags = 7
+
+[node name="CheckboxInfoRow" parent="MainPanel/VBoxContainer/TabContainer/Pages/HSplitContainer/MarginContainer/PageDataSplitContainer/PageInfo" instance=ExtResource("3_sq7ho")]
+layout_mode = 2
+tooltip_text = "Whether the page is a double spread."
+element_name = "DoublePage"
+flags = 7
+
+[node name="OpenFileDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+disable_3d = true
+title = "Open a File"
+ok_button_text = "Open"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.cbz")
+use_native_dialog = true
+
+[node name="SaveFileDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+disable_3d = true
+access = 2
+filters = PackedStringArray("*.cbz")
+use_native_dialog = true
+
+[editable path="MainPanel/VBoxContainer/TabContainer/General/ScrollContainer/GeneralInfo/YearInfo"]

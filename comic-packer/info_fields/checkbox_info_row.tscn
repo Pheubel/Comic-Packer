@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://xwnmbouvtclo"]
+
+[ext_resource type="PackedScene" uid="uid://cyxwiolfjiuht" path="res://info_fields/info_row_base.tscn" id="1_w23kv"]
+[ext_resource type="Script" uid="uid://brobkp5o7yskr" path="res://info_fields/checkbox_info_row.gd" id="2_6auti"]
+
+[node name="CheckboxInfoRow" instance=ExtResource("1_w23kv")]
+script = ExtResource("2_6auti")
+
+[node name="CheckBox" type="CheckBox" parent="." index="1"]
+layout_mode = 2
+size_flags_horizontal = 10

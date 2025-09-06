@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbc6u28dicujm"]
+
+[ext_resource type="PackedScene" uid="uid://cyxwiolfjiuht" path="res://info_fields/info_row_base.tscn" id="1_lqkd5"]
+[ext_resource type="Script" uid="uid://d30nwaks1t2fd" path="res://info_fields/text_info_row.gd" id="2_cd0hh"]
+
+[node name="LineInfoRow" instance=ExtResource("1_lqkd5")]
+script = ExtResource("2_cd0hh")
+
+[node name="InfoTextEdit" type="LineEdit" parent="." index="1"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+context_menu_enabled = false
+emoji_menu_enabled = false
+drag_and_drop_selection_enabled = false

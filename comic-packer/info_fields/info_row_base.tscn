@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3 uid="uid://cyxwiolfjiuht"]
+
+[ext_resource type="Script" uid="uid://c0ioqwd237lio" path="res://info_fields/info_row_base.gd" id="1_28hyg"]
+
+[node name="InfoRow" type="HBoxContainer"]
+size_flags_horizontal = 3
+script = ExtResource("1_28hyg")
+element_name = "element_name"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="IncludeCheckButton" type="CheckButton" parent="HBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="InfoLabel" type="Label" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Element Name"
